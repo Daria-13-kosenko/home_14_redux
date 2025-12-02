@@ -1,5 +1,6 @@
 import { createStore } from 'redux'
-import noteReducer from './redusers'
+import rootReducer from './reducers'
 
-const store = createStore(noteReducer)
+const store = createStore(rootReducer)
+
 export default store

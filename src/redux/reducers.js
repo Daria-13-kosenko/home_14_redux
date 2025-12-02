@@ -1,19 +1,17 @@
+import { SET_USER_INFO } from './action'
+
 const initialState = {
-  notes: [],
+  name: 'Guest',
+  status: 'offline',
 }
 
-const noteReducer = (state = initialState, action) => {
+const rootReducer = (state = initialState, action) => {
   switch (action.type) {
-    case 'ADD_NOTE':
+    case SET_USER_INFO:
       return {
         ...state,
-        notes: [...state.notes, action.payload],
-      }
-
-    case 'DELETE_NOTE':
-      return {
-        ...state,
-        notes: state.notes.filter((note) => note.id !== action.payload),
+        name: action.payload.name,
+        status: action.payload.status,
       }
 
     default:
@@ -21,4 +19,4 @@ const noteReducer = (state = initialState, action) => {
   }
 }
 
-export default noteReducer
+export default rootReducer
